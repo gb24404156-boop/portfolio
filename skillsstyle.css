@@ -1,0 +1,231 @@
+:root {
+  --primary: #f0a656; /* 통일된 골드-오렌지 계열 */
+  --bg-start: #F8E8D5;
+  --bg-end: #F0E6D9;
+  --muted: #666;
+}
+
+* {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fdfbfb, #ebedee, #feb47b);
+  background-size: 400% 400%;
+  animation: gradientMove 30s ease-in-out infinite; /* 속도 늦추고 부드럽게 */
+  color: #333;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: -1;
+  opacity: 0.3; /* 패턴 거의 안보이게 */
+}
+
+/* nav */
+nav {
+  width:100%;
+  background: rgba(0,0,0,0.6);
+  position:fixed;
+  top:0; left:0;
+  z-index:10;
+}
+nav ul {
+  display:flex;
+  justify-content:center;
+  gap:3rem;
+  list-style:none;
+  padding:1rem 0;
+}
+nav a {
+  font-size:1.1rem;
+  font-weight:bold;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+nav a:hover, nav a.active { color: gold; }
+
+/* 메인 랩 */
+.wrap { padding-top:100px; padding-bottom: 3rem; }
+
+/* 타이틀 */
+h2 {
+  text-align:center;
+  margin-top:3rem;
+  margin-bottom:0.5rem;
+  font-size:3.2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+.sub {
+  text-align:center;
+  margin-bottom:4rem;
+  color:var(--muted);
+  font-size:1.2rem;
+  overflow:hidden;
+  border-right:.15em solid #666;
+  white-space:nowrap;
+  letter-spacing:.15em;
+  animation:typing 3s steps(50,end),blink .75s step-end infinite;
+}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* Skills */
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:2rem;
+  padding:0 20px;
+}
+
+.skill-box {
+  background: rgba(255,255,255,0.9); /* CTA 박스와 통일 */
+  padding:30px;
+  border-radius:15px;
+  flex:1 1 280px;
+  max-width:360px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1); /* CTA 박스와 통일 */
+}
+.skill-box:hover {
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+.skill-box h3 {
+  text-align:center;
+  margin-bottom:15px;
+  font-size:1.6rem;
+  color: var(--primary);
+}
+
+.badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+
+.badge {
+  background: rgba(240,166,86,0.12); /* primary 톤 반투명 */
+  color: var(--primary);
+  padding:8px 15px;
+  border-radius:10px;
+  font-size:1rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s;
+}
+.badge:hover {
+  background:var(--primary);
+  color:#fff;
+  transform: scale(1.05);
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 모달 */
+.modal {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  opacity:0;
+  visibility:hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal.is-active {
+  opacity:1;
+  visibility:visible;
+}
+.modal-content {
+  background:#fff;
+  padding:35px;
+  max-width:520px;
+  width:90%;
+  border-radius:15px;
+  position:relative;
+  font-size:1rem;
+  line-height:1.6;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+  transform: translateY(-20px);
+  transition: transform 0.3s ease-out;
+}
+.modal.is-active .modal-content { transform: translateY(0); }
+
+.modal-content h4 { font-size:1.5rem; margin-bottom:12px; color: var(--primary); }
+
+#closeModal {
+  position:absolute;
+  top:10px; right:10px;
+  background:none;
+  border:none;
+  font-size:1.5rem;
+  cursor:pointer;
+  color:var(--muted);
+  transition:0.2s;
+}
+#closeModal:hover { color:#333; }
+
+/* progress bar */
+.progress-bar-container { background-color: #e0e0e0; border-radius: 8px; margin-top:15px; overflow:hidden; }
+.progress-bar { height:16px; background-color: var(--primary); width:0%; border-radius:8px; transition: width 1s ease-in-out; position: relative; }
+.progress-bar span { position: absolute; right:8px; top:50%; transform: translateY(-50%); color:white; font-size:0.85rem; font-weight:bold; text-shadow:1px 1px 2px rgba(0,0,0,0.3); }
+
+/* 영상 */
+#mediaContainer video { display:block; margin:10px auto; max-width:100%; border-radius:12px; }
+
+/* Premiere Pro / After Effects 뱃지 색상 강제 */
+.badge[data-title="Premiere Pro"] { background-color: #ff6b6b !important; color:#fff !important; }
+.badge[data-title="After Effects"] { background-color: #1dd1a1 !important; color:#fff !important; }
+
+/* CTA */
+.cta-box {
+  flex-basis:100%;
+  background: rgba(255,255,255,0.9); /* skill-box와 통일 */
+  padding:30px;
+  text-align:center;
+  border-radius:15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+  margin-top:20px;
+  border: 1px solid rgba(240,166,86,0.3); /* 강조 테두리 */
+}
+.cta-box a {
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 25px;
+  background: var(--primary);
+  color:#fff;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+.cta-box a:hover {
+  background:#fff;
+  color: var(--primary);
+  border:2px solid var(--primary);
+}
+
+/* responsive */
+@media(max-width:900px){.skill-box{flex:1 1 45%;}}
+@media(max-width:600px){.skill-box{flex:1 1 90%;}}

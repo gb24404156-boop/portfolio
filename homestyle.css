@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; }
+
+/* 전체 페이지 배경 */
+.full-background {
+    background: linear-gradient(135deg, #fdfbfb, #ebedee, #feb47b);
+    background-size: 400% 400%;
+    animation: gradientMove 30s ease-in-out infinite; /* 속도 늦추고 부드럽게 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Nav */
+nav {
+    width: 100%; 
+    background: rgba(0,0,0,0.6); 
+    position: fixed; top: 0; left: 0; z-index: 100;
+    transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+nav ul { display: flex; justify-content: center; gap: 3rem; list-style: none; padding: 1rem 0; }
+nav a { font-size: 1.1rem; font-weight: bold; color: #fff; text-decoration: none; transition: 0.3s; }
+nav a:hover, nav a.active { color: gold; }
+
+/* 메인 콘텐츠 */
+.main-content-box {
+    width: 70vw; max-width: 1200px; min-height: 800px;
+    background: rgba(255,255,255,0.8); border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08); /* 그림자 부드럽게 */
+    backdrop-filter: blur(5px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; padding: 20px; transition: transform 0.3s ease;
+}
+.main-content-box:hover { transform: scale(1.02); }
+
+.main-title {
+    color: #333; font-size: 3em; padding: 8px 15px; border: none;
+    background: rgba(255,255,255,0.7); border-radius: 5px; margin-bottom: 40px;
+    text-align: center; z-index: 10;
+}
+
+/* 슬라이더 */
+.slider-container {
+    width: 90%; height: 700px; position: relative; overflow: hidden; border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* 그림자 부드럽게 */
+}
+.slider-item {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out, transform 0.5s ease;
+    transform: scale(1);
+}
+.slider-item.active { opacity: 1; transform: scale(1.02); z-index: 1; } /* 확대 폭 줄임 */
+.slider-item:hover { transform: scale(1.04); cursor: pointer; }
+
+/* 인디케이터 */
+.slider-indicator {
+    position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px;
+}
+.slider-indicator div {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255,255,255,0.7); cursor: pointer; transition: background 0.3s, transform 0.2s;
+}
+.slider-indicator div.active { background: gold; }
+.slider-indicator div:hover { transform: scale(1.5); background: gold; } /* 클릭 피드백 강조 */
+
+/* 라이트박스 */
+#lightbox { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; overflow:auto; text-align:center; }
+#lightbox-img { max-width: 90%; height:auto; border-radius:10px; transition: all 0.15s ease; margin:50px auto; display:block; cursor: grab; }
+#lightbox-controls { position: fixed; top:20px; right:30px; z-index:2100; display:flex; flex-direction:column; gap:10px; background: rgba(255,255,255,0.15); padding:8px; border-radius:12px; backdrop-filter: blur(6px); }
+#lightbox-controls button { font-size:20px; padding:8px 12px; border:none; border-radius:8px; background: rgba(255,255,255,0.9); cursor:pointer; transition: all 0.2s ease; }
+#lightbox-controls button:hover { background: gold; color:#fff; transform: scale(1.1); }
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .main-content-box { width: 90vw; min-height: 400px; }
+    .main-title { font-size: 2em; }
+    .slider-container { height: 200px; }
+}

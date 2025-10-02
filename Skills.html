@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김규범 · Skills</title>
+<meta name="description" content="김규범의 기술 스택 포트폴리오">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="skills/style.css">
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="Home.html" class="nav-link">Home</a></li>
+    <li><a href="projects.html" class="nav-link">Projects</a></li>
+    <li><a href="profile.html" class="nav-link">Profile</a></li>
+    <li><a href="skills.html" class="nav-link active">Skills</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+<section id="skills" class="section">
+  <h2>Skills</h2>
+  <div class="sub">익숙한 도구와 학습 중인 기술을 클릭해보세요.</div>
+  <div class="skills">
+<!-- 모달 -->
+<div class="modal" id="skillModal">
+  <div class="modal-content">
+    <button id="closeModal"><i class="fas fa-times"></i></button>
+    <h4 id="modalTitle"></h4>
+    <div id="mediaContainer"></div> <!-- 영상 보여줄 자리 -->
+    <p id="modalText"></p>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"><span></span></div>
+    </div>
+  </div>
+</div>
+    <!-- Frontend -->
+    <div class="skill-box">
+      <h3>Frontend</h3>
+      <div class="badges">
+        <span class="badge" data-title="HTML5" data-desc="시멘틱 태그와 구조적 마크업 작성 경험" data-proficiency="90">HTML5</span>
+        <span class="badge" data-title="CSS3" data-desc="Flex/Grid 기반 레이아웃과 반응형 웹 구현" data-proficiency="85">CSS3</span>
+        <span class="badge" data-title="JavaScript" data-desc="DOM 조작, 이벤트 처리, 비동기 통신 경험" data-proficiency="80">JavaScript</span>
+        <span class="badge" data-title="React" data-desc="컴포넌트 기반 UI 및 상태 관리 경험" data-proficiency="50">React</span>
+        <span class="badge" data-title="Next.js" data-desc="React 기반 프레임워크, SSR/SSG 지원 및 SEO 최적화 경험" data-proficiency="50">Next.js</span>
+      </div>
+    </div>
+
+    <!-- Backend -->
+    <div class="skill-box">
+      <h3>Backend & Database</h3>
+      <div class="badges">
+        <span class="badge" data-title="Node.js" data-desc="Express 서버 경험" data-proficiency="30">Node.js</span>
+        <span class="badge" data-title="Python" data-desc="간단한 자동화 스크립트 경험" data-proficiency="30">Python</span>
+        <span class="badge" data-title="MySQL" data-desc="기초 CRUD 경험" data-proficiency="0">MySQL</span>
+      </div>
+    </div>
+
+    <!-- Design Tools -->
+    <div class="skill-box">
+      <h3>Design Tools</h3>
+      <div class="badges">
+        <span class="badge" data-title="Photoshop" data-desc="이미지 편집 및 디자인 경험" data-proficiency="20">Photoshop</span>
+        <span class="badge" data-title="Illustrator" data-desc="벡터 디자인 및 로고 제작 경험" data-proficiency="20">Illustrator</span>
+        <span class="badge" data-title="Premiere Pro" data-desc="영상 편집 경험" data-proficiency="65">Premiere Pro</span>
+        <span class="badge" data-title="After Effects" data-desc="모션 그래픽 경험" data-proficiency="60">After Effects</span>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="skill-box">
+      <h3>Soft Skills</h3>
+      <div class="badges">
+        <span class="badge" data-title="Adaptability" data-desc="새로운 환경과 도구에 적응 경험" data-proficiency="70">Adaptability</span>
+        <span class="badge" data-title="Teamwork" data-desc="팀 프로젝트에서 협업 경험" data-proficiency="30">Teamwork</span>
+        <span class="badge" data-title="Problem Solving" data-desc="문제 분석과 해결 경험" data-proficiency="75">Problem Solving</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h3>Let's Connect!</h3>
+      <p>저와 함께 프로젝트를 진행하거나 기술 이야기를 나누고 싶다면 언제든 연락 주세요.</p>
+      <a href="contact.html">Contact Me</a>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<!-- 모달 -->
+<div class="modal" id="skillModal">
+  <div class="modal-content">
+    <button id="closeModal"><i class="fas fa-times"></i></button>
+    <h4 id="modalTitle"></h4>
+    <p id="modalText"></p>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"><span></span></div>
+    </div>
+  </div>
+</div>
+
+<script src="skills/script.js"></script>
+</body>
+</html>
